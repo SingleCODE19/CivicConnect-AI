@@ -26,9 +26,9 @@ It opens two windows automatically — one for backend, one for frontend.
 ### Step 1 — Start PostgreSQL
 Make sure your PostgreSQL 18 server is running. You can check in **Services** or pgAdmin.
 
-Your database connection is already configured in:
+Configure your local database connection in `backend/.env`. Use your own credentials and keep this file out of version control:
 ```
-backend\.env  →  DATABASE_URL=postgresql://postgres:Postgre9887@localhost:5432/civicconnect_db
+DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@localhost:5432/civicconnect_db
 ```
 
 ---
@@ -78,13 +78,14 @@ npm run dev
 
 Go to: **http://localhost:5173**
 
-### Demo Login Credentials
+### Local Login
 
 | Role | Email | Password |
 |------|-------|---------|
-| Admin | `admin@civicconnect.gov` | `Admin@1234` |
+| Admin | Your configured admin email | Your unique admin password |
 | Citizen | Register a new account | Any password (6+ chars) |
 
+Never deploy with a shared or default admin password. Keep actual database and admin credentials out of the repository. If any previously published value was real or reused, rotate it and review deployment configuration and Git history.
 ---
 
 ## API Reference
